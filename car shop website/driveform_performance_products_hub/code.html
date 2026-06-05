@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveForm | Performance Series</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&amp;family=Montserrat:wght@400;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "surface-tint": "#ffb4ab",
+                "surface-container-highest": "#333632",
+                "inverse-on-surface": "#2e312e",
+                "outline": "#ae8783",
+                "on-tertiary-fixed-variant": "#464747",
+                "on-surface": "#e1e3dd",
+                "error-container": "#93000a",
+                "surface-dim": "#111411",
+                "on-secondary-fixed-variant": "#004a75",
+                "on-primary-container": "#5c0004",
+                "inverse-primary": "#c00012",
+                "primary-container": "#ff544a",
+                "on-error": "#690005",
+                "on-tertiary-fixed": "#1a1c1c",
+                "secondary-fixed-dim": "#95ccff",
+                "error": "#ffb4ab",
+                "secondary-fixed": "#cde5ff",
+                "surface-container-low": "#191c19",
+                "secondary": "#95ccff",
+                "primary-fixed": "#ffdad6",
+                "on-surface-variant": "#e8bcb7",
+                "surface-container": "#1d201d",
+                "on-secondary": "#003352",
+                "tertiary-container": "#909191",
+                "surface-variant": "#333632",
+                "on-secondary-fixed": "#001d32",
+                "on-primary-fixed": "#410002",
+                "background": "#111411",
+                "surface-container-lowest": "#0c0f0c",
+                "surface": "#111411",
+                "tertiary-fixed-dim": "#c6c6c6",
+                "secondary-container": "#04a8ff",
+                "tertiary-fixed": "#e3e2e2",
+                "on-primary-fixed-variant": "#93000b",
+                "on-tertiary-container": "#282a2a",
+                "primary-fixed-dim": "#ffb4ab",
+                "inverse-surface": "#e1e3dd",
+                "primary": "#ffb4ab",
+                "on-tertiary": "#2f3131",
+                "on-secondary-container": "#003a5d",
+                "on-primary": "#690005",
+                "surface-container-high": "#282b27",
+                "surface-bright": "#373a36",
+                "tertiary": "#c6c6c6",
+                "outline-variant": "#5e3f3b",
+                "on-background": "#e1e3dd",
+                "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "margin-mobile": "20px",
+                "container-max": "1440px",
+                "gutter": "24px"
+              },
+              "fontFamily": {
+                "label-bold": ["Montserrat"],
+                "display-lg": ["Rajdhani"],
+                "body-lg": ["Montserrat"],
+                "headline-lg": ["Rajdhani"],
+                "technical-mono": ["Space Mono"],
+                "headline-md": ["Rajdhani"],
+                "headline-lg-mobile": ["Rajdhani"],
+                "body-md": ["Montserrat"]
+              },
+              "fontSize": {
+                "label-bold": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "technical-mono": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .carbon-pattern {
+            background-image: linear-gradient(45deg, #0d100d 25%, transparent 25%), linear-gradient(-45deg, #0d100d 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #0d100d 75%), linear-gradient(-45deg, transparent 75%, #0d100d 75%);
+            background-size: 4px 4px;
+            background-color: #111411;
+        }
+        .chamfer-card {
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+        }
+        .rim-light {
+            border-top: 1px solid rgba(174, 135, 131, 0.2);
+            border-left: 1px solid rgba(174, 135, 131, 0.2);
+        }
+        .glow-red:hover {
+            box-shadow: 0 0 20px rgba(255, 180, 171, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-outline-variant/20 h-20">
+<nav class="flex justify-between items-center px-6 md:px-margin-desktop h-full max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg italic uppercase text-primary tracking-tight">DriveForm</div>
+<div class="hidden md:flex gap-8"><a class="font-headline-md text-headline-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Home</a><a class="font-headline-md text-headline-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Services</a><a class="font-headline-md text-headline-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Gallery</a><a class="font-headline-md text-headline-md text-primary border-b-2 border-primary pb-1" href="#">Products</a><a class="font-headline-md text-headline-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Contact</a></div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-4 py-1 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md text-on-surface placeholder:text-on-surface-variant/50 w-48" placeholder="Search components..." type="text"/>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-all duration-300 active:scale-95">shopping_cart</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-all duration-300 active:scale-95">account_circle</span>
+</div>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[80vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40 mix-blend-luminosity" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLtCFim6FzM6qhdA6ygGKsi0hDauGpETsd1qXUY4PgbocjylYF0T9JIbvuvcGZubf1iH37EtNJ_8ZatTmkYmXsxOPZ2uSURqgXsPg90883LuHLg3rTMGr9wH-G7GgUpmK0XmOc_VOfawkgJNHd2NAY9Dqez8GK7sOWvTABUnamlU7OugbnDNDqeo5sBwrYy4Kl-tctxFJ8Wur0JIN-OgDQ-e63FBGYyw5TDLj2Br8K2Q9ZCv8huk_pCfcoT-')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 px-6 md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="inline-block px-3 py-1 bg-primary text-on-primary font-technical-mono text-xs mb-6 uppercase tracking-widest">Limited Edition</div>
+<h1 class="font-display-lg text-[48px] md:text-display-lg uppercase leading-none mb-4 italic">THE <br/> <span class="text-primary">PERFORMANCE</span> SERIES</h1>
+<p class="max-w-xl font-body-lg text-body-lg text-on-surface-variant mb-8">
+                    Precision-tuned for the enthusiast. DriveForm's latest hardware release combines race-proven thermal management with studio-grade acoustics.
+                </p>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary font-label-bold uppercase glow-red transition-all duration-300 hover:-translate-y-1">Explore Range</button>
+<button class="px-8 py-4 border border-outline text-on-surface font-label-bold uppercase hover:bg-surface-variant transition-all duration-300">Technical Data</button>
+</div>
+</div>
+</section>
+<!-- Velocity LED Headlight System -->
+<section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1">
+<div class="chamfer-card rim-light bg-surface-container p-1 overflow-hidden">
+<img alt="Velocity LED Headlight" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLtCFim6FzM6qhdA6ygGKsi0hDauGpETsd1qXUY4PgbocjylYF0T9JIbvuvcGZubf1iH37EtNJ_8ZatTmkYmXsxOPZ2uSURqgXsPg90883LuHLg3rTMGr9wH-G7GgUpmK0XmOc_VOfawkgJNHd2NAY9Dqez8GK7sOWvTABUnamlU7OugbnDNDqeo5sBwrYy4Kl-tctxFJ8Wur0JIN-OgDQ-e63FBGYyw5TDLj2Br8K2Q9ZCv8huk_pCfcoT-"/>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-8"><div class="flex items-center gap-2 mb-2"><span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span><span class="font-technical-mono text-xs text-primary uppercase tracking-widest">Limited Stock Available</span></div>
+<div>
+<span class="font-technical-mono text-primary uppercase tracking-[0.3em]">Lighting Solution</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-2 italic uppercase">Velocity LED System</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant">
+                        Engineered with a unique carbon fiber housing and advanced cooling fins, the Velocity system delivers surgical precision in illumination. Achieve maximum visibility without compromising the aggressive silhouette of your vehicle.
+                    </p>
+<div class="grid grid-cols-3 gap-4 border-y border-outline-variant/20 py-8">
+<div>
+<div class="font-technical-mono text-primary text-xl">12,000</div>
+<div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Total Lumens</div>
+</div>
+<div>
+<div class="font-technical-mono text-primary text-xl">6500K</div>
+<div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Color Temp</div>
+</div>
+<div>
+<div class="font-technical-mono text-primary text-xl">50,000h</div>
+<div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Service Life</div>
+</div>
+</div>
+<div class="text-xs font-technical-mono text-on-surface-variant/60 mb-2">* INCLUDES COMPLIMENTARY EXPEDITED SHIPPING</div><div class="flex items-center justify-between pt-4">
+<div class="font-headline-md text-headline-md text-on-surface">$1,299.00</div>
+<button class="flex items-center gap-3 px-10 py-4 bg-primary text-on-primary font-label-bold uppercase glow-red transition-all active:scale-95">
+<span class="material-symbols-outlined">shopping_cart</span>
+                            Add to Cart
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Sonic Precision Audio Kit -->
+<section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/10 bg-surface-container-lowest relative overflow-hidden">
+<div class="absolute right-0 top-0 w-1/3 h-full carbon-pattern opacity-10"></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+<div class="space-y-8"><div class="flex items-center gap-2 mb-2"><span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span><span class="font-technical-mono text-xs text-secondary uppercase tracking-widest">Professional Grade Audio</span></div>
+<div>
+<span class="font-technical-mono text-primary uppercase tracking-[0.3em]">Acoustic Engineering</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-2 italic uppercase">Sonic Precision Kit</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant">
+                        The ultimate auditory experience. Featuring carbon-fiber diaphragms and neodymium magnets, the Sonic Precision Kit translates every nuance of your music into a visceral mechanical symphony. Designed for perfect integration into high-performance interiors.
+                    </p>
+<div class="grid grid-cols-3 gap-4 border-y border-outline-variant/20 py-8">
+<div>
+<div class="font-technical-mono text-secondary text-xl">1,500W</div>
+<div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Peak Power</div>
+</div>
+<div>
+<div class="font-technical-mono text-secondary text-xl">20Hz-22k</div>
+<div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Freq Range</div>
+</div>
+<div>
+<div class="font-technical-mono text-secondary text-xl">4 OHM</div>
+<div class="font-label-bold text-xs text-on-surface-variant uppercase mt-1">Impedance</div>
+</div>
+</div>
+<div class="text-xs font-technical-mono text-on-surface-variant/60 mb-2">* INCLUDES COMPLIMENTARY EXPEDITED SHIPPING</div><div class="flex items-center justify-between pt-4">
+<div class="font-headline-md text-headline-md text-on-surface">$2,450.00</div>
+<button class="flex items-center gap-3 px-10 py-4 bg-primary text-on-primary font-label-bold uppercase glow-red transition-all active:scale-95">
+<span class="material-symbols-outlined">shopping_cart</span>
+                            Add to Cart
+                        </button>
+</div>
+</div>
+<div>
+<div class="chamfer-card rim-light bg-surface-container p-1 overflow-hidden">
+<img alt="Sonic Precision Audio Kit" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLtCkuDEz0gmswKlGAFGuTTImwnFr1J1q9tmaqtzireJyhS4A73j6Rdqb9GEOLo6Y6nDrijgOgNMKN8Rm7dK5OTDVN7d3XM31MT40KjZIvrr_aXDCTwzz3sGHbBQvTdwUog6DbZhWLxNxTxuWLfZ_-jTYcohrLqzTmZTHhxIjTQYNFZGq3SS9BKEqRKq-yX6zjywfpwbvnvgbDWmyz4RgfadKEgrdSOEUtFU1iMrxVjEf3aZkm_sFJjknaf5"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Precision Engineering Briefing -->
+<section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto bg-background">
+<div class="text-center mb-16">
+<span class="font-technical-mono text-on-surface-variant/60 uppercase">Technical Briefing</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase italic">Precision Engineering</h2>
+<div class="h-1 w-24 bg-primary mx-auto mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-8 bg-surface-container-low border-l-4 border-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">architecture</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4">Material Integrity</h3>
+<p class="text-on-surface-variant">Forged from aerospace-grade aluminum and aerospace carbon composites to ensure thermal stability under extreme performance conditions.</p>
+</div>
+<div class="p-8 bg-surface-container-low border-l-4 border-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">bolt</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4">Circuit Efficiency</h3>
+<p class="text-on-surface-variant">Low-resistance gold-plated connectors and isolated signal paths eliminate electromagnetic interference for flawless operation.</p>
+</div>
+<div class="p-8 bg-surface-container-low border-l-4 border-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">speed</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4">Thermal Control</h3>
+<p class="text-on-surface-variant">Integrated liquid-cooling loops in the LED system and oversized heat sinks in the audio amp prevent performance throttling.</p>
+</div>
+</div>
+</section>
+<!-- Installation & Compatibility -->
+<section class="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/10">
+<div class="bg-surface-container p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-outline/20 text-[120px]">settings_suggest</span>
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase italic mb-6">Installation &amp; Compatibility</h2>
+<p class="font-body-lg text-on-surface-variant mb-8">
+                        Both systems utilize a "Plug-and-Command" architecture, designed for seamless integration with OEM mounting points. No structural modification required for most performance platforms.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-4 font-technical-mono text-sm">
+<span class="w-2 h-2 bg-primary rotate-45"></span>
+                            COMPATIBLE WITH DRIVEFORM OS 4.2+
+                        </li>
+<li class="flex items-center gap-4 font-technical-mono text-sm">
+<span class="w-2 h-2 bg-primary rotate-45"></span>
+                            UNIVERSAL CAN-BUS INTEGRATION
+                        </li>
+<li class="flex items-center gap-4 font-technical-mono text-sm">
+<span class="w-2 h-2 bg-primary rotate-45"></span>
+                            2-HOUR TYPICAL INSTALL TIME
+                        </li>
+</ul>
+<div class="flex flex-wrap gap-4">
+<a class="inline-flex items-center gap-2 font-label-bold text-primary uppercase border-b border-primary pb-1 hover:text-white hover:border-white transition-all" href="#">
+                            Download Install Guide (PDF)
+                            <span class="material-symbols-outlined text-sm">download</span>
+</a>
+<a class="inline-flex items-center gap-2 font-label-bold text-primary uppercase border-b border-primary pb-1 hover:text-white hover:border-white transition-all ml-8" href="#">
+                            Check Vehicle Fitment
+                            <span class="material-symbols-outlined text-sm">search</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/30 py-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-6 md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-md text-headline-md text-on-surface mb-4 italic uppercase">DriveForm</div>
+<p class="font-technical-mono text-on-tertiary-fixed-variant text-xs mb-6">DRIVEFORM PERFORMANCE ENGINEERING. EST 2018.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-bold text-on-surface uppercase mb-6">Support</h4>
+<div class="flex flex-col gap-2 font-technical-mono text-on-tertiary-fixed-variant text-sm">
+<a class="hover:text-primary transition-colors uppercase" href="#">Warranty</a>
+<a class="hover:text-primary transition-colors uppercase" href="#">Installation Guides</a>
+<a class="hover:text-primary transition-colors uppercase" href="#">Technical Support</a>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-bold text-on-surface uppercase mb-6">Policies</h4>
+<div class="flex flex-col gap-2 font-technical-mono text-on-tertiary-fixed-variant text-sm">
+<a class="hover:text-primary transition-colors uppercase" href="#">Shipping Policy</a>
+<a class="hover:text-primary transition-colors uppercase" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors uppercase" href="#">Terms of Sale</a>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-bold text-on-surface uppercase mb-6">Newsletter</h4>
+<div class="flex border-b border-outline-variant py-2">
+<input class="bg-transparent border-none focus:ring-0 text-xs font-technical-mono text-on-surface w-full p-0" placeholder="ENGINEERING_CORE@EMAIL.COM" type="email"/>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-6 md:px-margin-desktop max-w-container-max mx-auto mt-12 pt-8 border-t border-outline-variant/10">
+<div class="font-technical-mono text-xs text-on-tertiary-fixed-variant text-center md:text-left">
+                © 2024 DRIVEFORM PERFORMANCE ENGINEERING. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal effect
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('section');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('opacity-100');
+                }
+            });
+        });
+    </script>
+</body></html>
